@@ -1,0 +1,154 @@
+# Modular Entity System
+
+## Overview
+
+The **Modular Entity System** is a backend application developed using Django and Django REST Framework.
+The system is designed to manage hierarchical relationships between entities commonly found in learning and product ecosystems.
+
+The application models the following hierarchy:
+
+Vendor → Product → Course → Certification
+
+Each entity is implemented as an independent module, and relationships between them are handled through dedicated mapping models. This modular approach improves scalability, maintainability, and extensibility.
+
+---
+
+## System Architecture
+
+The platform manages the following entities:
+
+* **Vendor** – Organizations providing products or services
+* **Product** – Offerings associated with a vendor
+* **Course** – Training material or learning programs related to a product
+* **Certification** – Credentials awarded upon completion of a course
+
+Relationships between entities are maintained through mapping modules:
+
+* Vendor ↔ Product
+* Product ↔ Course
+* Course ↔ Certification
+
+---
+
+## Technology Stack
+
+* Python
+* Django
+* Django REST Framework
+* SQLite (development database)
+
+---
+
+## Project Structure
+
+```
+modular_entity_system
+│
+├── core
+│   ├── apis
+│   ├── serializers
+│   ├── settings.py
+│   └── urls.py
+│
+├── vendor
+├── product
+├── course
+├── certification
+│
+├── vendor_product_mapping
+├── product_course_mapping
+├── course_certification_mapping
+│
+├── manage.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Installation
+
+### 1. Clone the repository
+
+```
+git clone https://github.com/YOUR_USERNAME/modular-entity-system.git
+cd modular-entity-system
+```
+
+### 2. Create and activate a virtual environment
+
+Windows
+
+```
+python -m venv venv
+venv\Scripts\activate
+```
+
+Mac/Linux
+
+```
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```
+pip install -r requirements.txt
+```
+
+### 4. Apply database migrations
+
+```
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### 5. Create an administrative user
+
+```
+python manage.py createsuperuser
+```
+
+### 6. Start the development server
+
+```
+python manage.py runserver
+```
+
+---
+
+## API Endpoints
+
+| Endpoint                   | Description                  |
+| -------------------------- | ---------------------------- |
+| /api/vendors/              | Manage vendors               |
+| /api/products/             | Manage products              |
+| /api/courses/              | Manage courses               |
+| /api/certifications/       | Manage certifications        |
+| /api/vendor-product/       | Vendor–Product mapping       |
+| /api/product-course/       | Product–Course mapping       |
+| /api/course-certification/ | Course–Certification mapping |
+
+---
+
+## Administrative Interface
+
+The application includes a built-in administrative dashboard for managing all entities.
+
+```
+http://127.0.0.1:8000/admin/
+```
+
+---
+
+## Author
+
+Anushka Agrawal
+B.Tech Computer Science (Artificial Intelligence & Machine Learning)
+
+---
+
+## Purpose
+
+This project was developed to demonstrate modular backend architecture, entity relationship modeling, and REST API development using Django.
